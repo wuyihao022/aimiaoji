@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+output/
+config.json
+
+# local runtime and generated outputs
+runtime/
+notes/
+transcripts/
+
+# optional third-party tools (large)
+tools/
+
+# editors / os
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini

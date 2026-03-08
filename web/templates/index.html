@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>课堂笔记批注工作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>课堂笔记批注工作台</h1>
+        <p>原文与笔记逐条对应，点击高亮，像 Word 批注一样修改。</p>
+      </div>
+      <div class="toolbar">
+        <label>
+          原文
+          <select id="transcriptSelect"></select>
+        </label>
+        <label>
+          笔记
+          <select id="noteSelect"></select>
+        </label>
+        <button id="reloadBtn" class="btn btn-primary">加载对照</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="pair-panel">
+        <div class="panel-head">
+          <h2>对应对照</h2>
+          <span id="pairCount" class="muted">0 条</span>
+        </div>
+        <div id="pairList" class="pair-list"></div>
+      </section>
+
+      <aside class="inspector">
+        <div class="panel-head">
+          <h2>编辑与批注</h2>
+          <div class="head-meta">
+            <span id="selectedRange" class="muted">未选择条目</span>
+            <span id="selectedMeta" class="muted"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>对应原文</label>
+          <textarea id="sourceView" rows="12" readonly></textarea>
+        </div>
+
+        <div class="field">
+          <label>笔记（可编辑）</label>
+          <textarea id="noteEditor" rows="12"></textarea>
+        </div>
+
+        <div class="field">
+          <label>改写要求</label>
+          <textarea id="instruction" rows="4">请改写成更清晰、精炼的知识点笔记，保留关键参数和术语。</textarea>
+        </div>
+
+        <div class="actions">
+          <button id="rewriteBtn" class="btn btn-primary">AI 改写选中内容</button>
+          <button id="saveBtn" class="btn btn-ghost">保存当前条目</button>
+        </div>
+
+        <div class="field">
+          <label>改写预览</label>
+          <textarea id="rewritePreview" rows="7" readonly></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="replaceBtn" class="btn btn-primary">替换到编辑区</button>
+        </div>
+
+        <div class="field">
+          <label>批注</label>
+          <div id="commentList" class="comment-list"></div>
+          <textarea id="commentInput" rows="3" placeholder="写下你的批注，例如：这里想再加一个连接示意。"></textarea>
+          <button id="addCommentBtn" class="btn btn-ghost">添加批注</button>
+        </div>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

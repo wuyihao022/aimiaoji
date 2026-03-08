@@ -1,0 +1,35 @@
+{
+  "source": {
+    "type": "live_captions_ui",
+    "window_class": "LiveCaptionsDesktopWindow"
+  },
+  "log_dir": "~/Documents/LiveCaptions",
+  "glob_pattern": "*.log",
+  "poll_seconds": 1.0,
+  "start_from_end": true,
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b",
+    "timeout_seconds": 300,
+    "disable_thinking": true,
+    "max_output_tokens": 320
+  },
+  "summary": {
+    "interval_minutes": 1.0,
+    "min_chars_per_summary": 120,
+    "max_chars_per_summary": 900,
+    "max_lines_per_summary": 12,
+    "retry_backoff_seconds": 20
+  },
+  "output": {
+    "root_dir": "./output",
+    "obsidian_vault": "",
+    "note_prefix": "学习笔记",
+    "transcript_subdir": "transcripts",
+    "notes_subdir": "notes"
+  },
+  "caption_cleanup": {
+    "stable_seconds": 1.6,
+    "extension_gap_seconds": 6.0
+  }
+}

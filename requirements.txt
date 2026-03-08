@@ -1,0 +1,4 @@
+requests>=2.31.0
+uiautomation>=2.0.29
+streamlit>=1.36.0
+flask>=3.0.0
